@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+output_videos/
+metadata/
+.env
+config.yaml
+*.mp4
+*.png
+.DS_Store

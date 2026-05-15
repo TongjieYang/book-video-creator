@@ -1,0 +1,227 @@
+# ============================================
+# 读书短视频自动生成器 - 配置文件模板
+# Book Video Creator - Configuration Template
+# ============================================
+
+# 说明：复制此文件为 config.yaml，然后填入你的配置信息
+
+# ============================================
+# 书籍来源配置
+# ============================================
+book_source:
+  # 豆瓣TOP250（true/false）
+  douban_top250: true
+  
+  # 当当畅销榜（true/false）
+  dangdang_bestseller: true
+  
+  # 自定义书单 - 手动添加你想生成视频的书籍
+  # 支持：书名、ISBN、豆瓣链接
+  custom_book_list: []
+  # 示例：
+  # - "人类简史"
+  # - "9787508647357"
+  # - "https://book.douban.com/subject/25985021/"
+
+# ============================================
+# LLM配置 - 文案生成
+# ============================================
+llm:
+  # LLM提供商：qwen(通义千问), openai, claude, local
+  provider: qwen
+  
+  # API Key - 填入你的API密钥
+  api_key: YOUR_API_KEY
+  
+  # 模型名称
+  model: qwen-max
+  
+  # API接口地址（本地模型或自定义接口时填写）
+  base_url: ""
+  
+  # 生成参数
+  temperature: 0.7
+  max_tokens: 2000
+
+# ============================================
+# Pixelle-Video配置 - 视频生成服务
+# ============================================
+pixelle:
+  # Pixelle-Video服务地址
+  base_url: http://localhost:8000
+  
+  # 默认视频模板
+  # 可选: image_book_review, animation_style, cinematic_style
+  default_template: image_book_review
+  
+  # 默认视频时长（秒）
+  video_duration: 180
+  
+  # 视频比例：9:16（竖屏）、16:9（横屏）
+  aspect_ratio: "9:16"
+  
+  # 并发生成数量（避免API限流）
+  concurrent_jobs: 2
+  
+  # 失败重试次数
+  max_retries: 3
+
+# ============================================
+# ComfyUI配置 - AI绘画工作流
+# ============================================
+comfyui:
+  # ComfyUI服务地址
+  base_url: http://127.0.0.1:8188
+  
+  # 工作流文件目录
+  workflow_path: ./comfy_workflows/
+  
+  # 默认使用的模型
+  default_model: SDXL 1.0
+  
+  # 是否启用数字人精修（需要额外模型）
+  enable_digital_human: false
+  
+  # 采样步数
+  steps: 30
+  
+  # CFG Scale
+  cfg: 7.0
+
+# ============================================
+# 文案与分镜配置
+# ============================================
+script:
+  # 口播文案时长（秒）
+  duration: 180
+  
+  # 分镜数量（6-8个推荐）
+  storyboard_count: 7
+  
+  # 文案风格：formal正式 / casual口语 / warm温暖 / professional专业
+  style: casual
+  
+  # 是否自动生成字幕
+  auto_subtitle: true
+  
+  # 语言：zh中文 / en英文
+  language: zh
+
+# ============================================
+# 输出配置
+# ============================================
+output:
+  # 视频文件输出目录
+  video_folder: ./output_videos/
+  
+  # 元数据（标题、文案、标签）输出目录
+  metadata_folder: ./metadata/
+  
+  # 文案脚本输出目录
+  script_folder: ./scripts/
+  
+  # 分镜稿输出目录
+  storyboard_folder: ./storyboards/
+  
+  # 每批生成数量
+  batch_size: 5
+  
+  # 视频格式：mp4
+  video_format: mp4
+  
+  # 视频分辨率
+  resolution:
+    width: 1080
+    height: 1920
+  
+  # 视频质量（比特率，kbps）
+  bitrate: 5000
+
+# ============================================
+# 发布平台配置
+# ============================================
+publish:
+  # 目标平台
+  platforms:
+    - xiaohongshu  # 小红书
+    - douyin       # 抖音
+    - bilibili     # B站
+  
+  # 小红书配置
+  xiaohongshu:
+    # 话题标签数量
+    hashtag_count: 8
+    # 默认话题
+    default_hashtags:
+      - "#读书"
+      - "#书单"
+      - "#好书推荐"
+      - "#读书分享"
+  
+  # 抖音配置
+  douyin:
+    # 是否自动@Dou+
+    auto_dou_plus: false
+    # 视频分类
+    category: "知识"
+
+# ============================================
+# 自动化配置
+# ============================================
+automation:
+  # 是否每日自动运行
+  daily_run: false
+  
+  # 每日运行时间（24小时制）
+  run_time: "08:00"
+  
+  # 爬虫间隔（小时）
+  crawl_interval: 24
+  
+  # 通知方式：none / email / wechat
+  notification: none
+  
+  # 失败告警邮箱
+  alert_email: ""
+
+# ============================================
+# 日志配置
+# ============================================
+logging:
+  # 日志级别：DEBUG / INFO / WARNING / ERROR
+  level: INFO
+  
+  # 日志文件保留天数
+  retention_days: 30
+  
+  # 是否输出到控制台
+  console_output: true
+  
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# ============================================
+# 高级配置（谨慎修改）
+# ============================================
+advanced:
+  # 代理设置（如需翻墙访问API）
+  proxy:
+    http: ""
+    https: ""
+  
+  # 请求超时设置（秒）
+  timeout:
+    api_request: 30
+    video_generation: 600
+  
+  # 临时文件目录
+  temp_folder: ./temp/
+  
+  # 缓存目录
+  cache_folder: ./cache/
+  
+  # 是否启用GPU加速
+  gpu_acceleration: true
+  
+  # 工作流断点续传
+  resume_enabled: true
